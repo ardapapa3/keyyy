@@ -5,4 +5,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "OllieESP"
 include(":app", ":opencv")
-project(":opencv").projectDir = file("opencv/sdk/java")
+project(":opencv").projectDir = file("opencv/sdk")
