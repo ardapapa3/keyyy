@@ -28,6 +28,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/opencv.zip" -d "$RUNNER_TEMP"
           cp -r "$RUNNER_TEMP/OpenCV-android-sdk" opencv
           sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' opencv/sdk/build.gradle
+          rm -f opencv/sdk/java/src/org/opencv/core/MatAt.kt
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
