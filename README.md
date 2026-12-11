@@ -1,32 +1,43 @@
-# Toker Vision — Android / Kotlin / NDK / OpenCV
+# Ollie ESP — Android Studio project
 
-## Gereksinimler
-- Android Studio (JDK 17)
-- Android SDK Platform 35, Build Tools ve NDK
+## Toolchain
+- Android Studio + JDK 17
+- Android SDK Platform 35 (app targetSdk is 34)
+- Android NDK side-by-side
 - CMake 3.22.1
-- OpenCV Android SDK (4.x)
+- OpenCV Android SDK 4.x
 
-## OpenCV modülünü ekleme
-1. OpenCV'nin Android SDK paketini indirip aç.
-2. Paketin içindeki `sdk/java` klasörünü bu projenin köküne `opencv` adıyla kopyala.
-   Sonuç: `TokerVision/opencv/build.gradle` ve `TokerVision/opencv/native/jni/` bulunmalı.
-3. OpenCV SDK'nın `sdk/java/build.gradle` dosyasındaki Android Gradle Plugin sürüm uyuşmazlığı çıkarsa yalnızca `plugins`/`buildscript` sürüm tanımını kaldır; modülün `com.android.library` eklentisiyle derlendiğinden emin ol.
-4. Android Studio'da kök klasörü aç ve Gradle Sync yap.
-5. SDK Manager'dan NDK (Side by side) ve CMake 3.22.1 kurulu olsun.
-6. `Build > Build Bundle(s) / APK(s) > Build APK(s)` seç.
+## OpenCV module setup
+This archive intentionally does not redistribute OpenCV binaries. Download the official OpenCV Android SDK.
+Copy the complete `sdk` directory from the extracted SDK into this project as `opencv/sdk`.
 
-`settings.gradle.kts` içindeki `:opencv` modülü, kopyaladığın SDK modülünü kullanır. CMake, OpenCV native başlık ve kütüphanelerini `opencv/native/jni` altında arar.
+Expected paths:
+- `opencv/sdk/java/build.gradle`
+- `opencv/sdk/native/jni/OpenCVConfig.cmake`
+- `opencv/sdk/native/jni/include`
 
-## Çalıştırma
-1. Uygulamayı telefona yükle.
-2. Overlay izni ver ve overlay servisini başlat.
-3. Accessibility ayarlarından Toker Vision servisini etkinleştir.
-4. Ekran yakalama iznini ver.
+The Gradle settings include `:opencv` from `opencv/sdk/java`; CMake loads native headers and libraries from `opencv/sdk/native/jni`.
 
-## Teknik notlar
-- Yakalama `ImageReader` üzerinde RGBA_8888 kullanır; her kare JNI'ye aktarılır.
-- JNI fonksiyonu kırmızı HSV bölgelerini bulur ve `x,y,w,h` dizisi döndürür.
-- Overlay ekranla aynı boyutta, dokunmaları tüketmeyen bir penceredir.
-- Test dokunuşu yalnızca kullanıcı butona bastığında ekran merkezine gönderilir.
-- Tespit filtresi genel kırmızı renk alanlarını işaretler; oyun nesnesi/karakter tanıma modeli değildir.
-- Android 13+ bildirim izni kapalı olsa bile foreground service davranışı üretici sürümüne göre değişebilir.
+## Build
+1. Open this directory in Android Studio.
+2. Install NDK and CMake 3.22.1 from SDK Manager.
+3. Add the OpenCV SDK as described above.
+4. Sync Gradle.
+5. Build > Build Bundle(s) / APK(s) > Build APK(s).
+
+## Runtime
+1. Grant overlay permission.
+2. Enable Ollie ESP in Android Accessibility settings.
+3. Start overlay.
+4. Start screen analysis and approve the MediaProjection prompt.
+
+## Detection behavior
+- Native code uses HSV red segmentation, morphology and contour filtering.
+- It rejects the top 10% of the frame, small fragments, and non-horizontal candidates.
+- The candidate aspect-ratio window is 2:1–10:1. Mobile Legends health bars are typically wider than 4:1 in the supplied screenshots; enforcing 2:1–4:1 would reject many visible bars.
+- Boxes are health-bar candidates, not confirmed hero identities. Neutral monsters, red UI and effects can still cause false positives.
+- No trained object-detection model or hero-name classifier is included.
+- The Accessibility service exposes a tap method and a manual center-screen test button. Detection does not automatically activate taps.
+
+## Important Android behavior
+MediaProjection requires the user to approve screen capture each session. Android may stop the projection when the app or system ends the session. Overlay is click-through and does not consume game touch input.

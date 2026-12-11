@@ -1,4 +1,4 @@
-package com.toker.vision
+package com.ollie.esp
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
@@ -10,16 +10,19 @@ class AutoClickService : AccessibilityService() {
         @Volatile var instance: AutoClickService? = null
             private set
     }
+
     override fun onServiceConnected() { instance = this }
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
     override fun onInterrupt() {}
+
     fun tap(x: Float, y: Float) {
-        val path = Path().apply { moveTo(x, y) }
+        val p = Path().apply { moveTo(x, y) }
         val gesture = GestureDescription.Builder()
-            .addStroke(GestureDescription.StrokeDescription(path, 0, 60))
+            .addStroke(GestureDescription.StrokeDescription(p, 0, 55))
             .build()
         dispatchGesture(gesture, null, null)
     }
+
     override fun onDestroy() {
         if (instance === this) instance = null
         super.onDestroy()

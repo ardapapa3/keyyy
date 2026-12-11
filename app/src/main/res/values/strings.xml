@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">Toker Vision</string>
-    <string name="accessibility_description">Allows user-triggered coordinate taps.</string>
+    <string name="app_name">Ollie ESP</string>
+    <string name="accessibility_desc">Coordinate tap service for user-enabled testing.</string>
 </resources>

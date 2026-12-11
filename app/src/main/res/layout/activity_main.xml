@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:id="@+id/statusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Hazır" android:textSize="18sp"
+            android:paddingBottom="16dp"/>
+        <Button android:id="@+id/overlayPermission" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Overlay izni"/>
+        <Button android:id="@+id/accessibilitySettings" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Accessibility ayarları"/>
+        <Button android:id="@+id/startOverlay" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Overlay başlat"/>
+        <Button android:id="@+id/startCapture" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Ekran analizini başlat"/>
+        <Button android:id="@+id/stopAll" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Servisleri durdur"/>
+        <Button android:id="@+id/testTap" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Merkeze test dokunuşu"/>
+    </LinearLayout>
+</ScrollView>
